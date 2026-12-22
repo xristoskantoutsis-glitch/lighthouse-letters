@@ -6,13 +6,24 @@ A 3D lighthouse hangman game built with Java 21 and Swing.
 ![Platform](https://img.shields.io/badge/platform-Windows-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+## Download for Windows
+
+[![Download the standalone game](https://img.shields.io/badge/Download-Windows%20Standalone-blue?style=for-the-badge)](https://github.com/xristoskantoutsis-glitch/lighthouse-letters/releases/latest/download/Lighthouse-Letters-Standalone.exe)
+
+Download and run the standalone executable. It includes the game, sounds and
+Java runtime; Java does not need to be installed. It requires Windows with
+.NET Framework 4.5 or newer. The game extracts temporary files while running.
+Windows may show a security warning for an unsigned app.
+
+![Lighthouse Letters introduction screen](docs/gameplay.png)
+
 ## Play
 
 Choose letters before the six lighthouse lights go out. Correct letters reveal the word; incorrect letters advance the storm.
 
 ### Windows
 
-Run `Play.bat`, or launch:
+To run from source instead, install Java 21 or newer and run `Play.bat`, or:
 
 ```powershell
 java -jar Lighthouse.jar
@@ -48,6 +59,13 @@ jpackage --type app-image --input package-input --main-jar Lighthouse.jar --main
 
 Distribute the entire `dist\Lighthouse-Letters` folder, not only its executable.
 It includes a Java runtime and does not require Java to be installed.
+
+To build the single-file launcher from that folder on Windows:
+
+```powershell
+Compress-Archive -Path 'dist\Lighthouse-Letters' -DestinationPath game-package.zip
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe /out:Lighthouse-Letters-Standalone.exe /resource:game-package.zip,game.zip /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Windows.Forms.dll packaging\Launcher.cs
+```
 
 ## Audio
 
