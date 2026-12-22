@@ -14,7 +14,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: false
       - name: Compile
         shell: pwsh
         run: |
@@ -22,4 +21,6 @@ jobs:
       - name: Test
         shell: pwsh
         run: |
-          java -cp ".;Lighthouse.jar" Lighthouse --test
+          java -ea -cp ".;Lighthouse.jar" Lighthouse --test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          java -ea -cp ".;Lighthouse.jar" Test

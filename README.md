@@ -31,14 +31,23 @@ Requires JDK 21:
 
 ```powershell
 javac -encoding UTF-8 Lighthouse.java Test.java
-java -cp ".;Lighthouse.jar" Lighthouse --test
+java -ea -cp ".;Lighthouse.jar" Lighthouse --test
+java -ea -cp ".;Lighthouse.jar" Test
 ```
 
-Create a portable Windows application with `jpackage`:
+The JAR contains the image assets used during development. To update it after
+changing the source and create a portable Windows application with `jpackage`:
 
 ```powershell
+jar uf Lighthouse.jar Lighthouse.class 'Lighthouse$1.class' 'Lighthouse$2.class' 'Lighthouse$Face.class'
+New-Item -ItemType Directory -Force package-input | Out-Null
+Copy-Item Lighthouse.jar package-input
+Copy-Item audio package-input -Recurse
 jpackage --type app-image --input package-input --main-jar Lighthouse.jar --main-class Lighthouse --name Lighthouse-Letters --dest dist
 ```
+
+Distribute the entire `dist\Lighthouse-Letters` folder, not only its executable.
+It includes a Java runtime and does not require Java to be installed.
 
 ## Audio
 
