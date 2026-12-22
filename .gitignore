@@ -1,0 +1,8 @@
+*.class
+*.log
+preview.png
+stage*.png
+package-input/
+dist/
+*.zip
+.vscode/

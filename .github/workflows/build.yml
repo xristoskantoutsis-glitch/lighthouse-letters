@@ -1,0 +1,25 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: false
+      - name: Compile
+        shell: pwsh
+        run: |
+          javac -encoding UTF-8 Lighthouse.java Test.java
+      - name: Test
+        shell: pwsh
+        run: |
+          java -cp ".;Lighthouse.jar" Lighthouse --test
