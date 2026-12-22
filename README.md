@@ -1,42 +1,70 @@
-# Lighthouse Letters
+# LIGHTHOUSE LETTERS — v1.0.0
 
-A 3D lighthouse hangman game built with Java 21 and Swing.
+[![Download Windows x64](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20X64-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/xristoskantoutsis-glitch/lighthouse-letters/releases/latest/download/Lighthouse-Letters-Standalone.exe)
 
-![Java](https://img.shields.io/badge/Java-21-orange)
-![Platform](https://img.shields.io/badge/platform-Windows-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+## Project Overview
 
-## Download for Windows
+Lighthouse Letters is a nautical word-guessing game developed in Java 21 using Swing.
 
-[![Download the standalone game](https://img.shields.io/badge/Download-Windows%20Standalone-blue?style=for-the-badge)](https://github.com/xristoskantoutsis-glitch/lighthouse-letters/releases/latest/download/Lighthouse-Letters-Standalone.exe)
+Guess an English word before the six lighthouse lights go out. Each incorrect letter brings the boat closer to a shipwreck as the weather changes.
 
-Download and run the standalone executable. It includes the game, sounds and
-Java runtime; Java does not need to be installed. It requires Windows with
-.NET Framework 4.5 or newer. The game extracts temporary files while running.
-Windows may show a security warning for an unsigned app.
+## Key Features
 
-![Lighthouse Letters introduction screen](docs/gameplay.png)
+- Nautical word-guessing gameplay
+- Six chances to discover each word
+- Animated storm and shipwreck effects
+- 3D perspective rendering and adjustable viewing angle
+- On-screen keyboard and physical keyboard support
+- Win counter for the current session
+- Voice, sound effects and background music
+- Mute functionality
+- Standalone Windows executable
 
-## Play
+## Technologies Used
 
-Choose letters before the six lighthouse lights go out. Correct letters reveal the word; incorrect letters advance the storm.
+- Java 21
+- Java Swing and Java 2D
+- Java Sound API
+- WAV audio resources
+- Java Application Packaging (jpackage)
+- C# launcher and .NET Framework
 
-### Windows
+## Running the Application
 
-To run from source instead, install Java 21 or newer and run `Play.bat`, or:
+### Option 1 — Standalone Windows Application
+
+Download and run [Lighthouse-Letters-Standalone.exe](https://github.com/xristoskantoutsis-glitch/lighthouse-letters/releases/latest/download/Lighthouse-Letters-Standalone.exe).
+
+The executable includes the game, audio and Java runtime. Java does not need to be installed separately. It requires a compatible 64-bit Windows system and .NET Framework 4.5 or later.
+
+The game extracts temporary files while running. Windows may display a security warning because the executable is not digitally signed.
+
+### Option 2 — Portable ZIP
+
+Download [Lighthouse-Letters-Portable.zip](https://github.com/xristoskantoutsis-glitch/lighthouse-letters/releases/latest/download/Lighthouse-Letters-Portable.zip), extract the whole folder and run `Lighthouse-Letters.exe` inside it.
+
+### Option 3 — Run with Java
+
+With Java 21 or newer installed, run `Play.bat` on Windows or execute:
 
 ```powershell
 java -jar Lighthouse.jar
 ```
 
-### Controls
+## Game Controls
 
-- Mouse or keyboard letters: choose a letter
-- Enter or Space: start a round
-- Left/Right arrows: change the viewing angle
-- F2: toggle sound
+- Mouse click or keyboard letters: Choose a letter.
+- Enter or Space: Start a round.
+- Left / Right arrows: Change the viewing angle.
+- F2: Mute or unmute audio.
 
-## Build
+## Audio System
+
+Voice narration, sound effects and background music were created with the assistance of [ElevenLabs](https://elevenlabs.io/). The standalone and portable releases include the audio files; no separate audio download is required.
+
+The `audio` folder contains files for the introduction, music, correct and wrong guesses, victory and defeat. WAV files are preferred. If using MP3 files instead, FFmpeg must be available in `PATH`. If an audio file is missing, the game generates a simple fallback tone.
+
+## Build and Test
 
 Requires JDK 21:
 
@@ -46,8 +74,7 @@ java -ea -cp ".;Lighthouse.jar" Lighthouse --test
 java -ea -cp ".;Lighthouse.jar" Test
 ```
 
-The JAR contains the image assets used during development. To update it after
-changing the source and create a portable Windows application with `jpackage`:
+The JAR contains the image assets used during development. To update it after changing the source and build a portable Windows application:
 
 ```powershell
 jar uf Lighthouse.jar Lighthouse.class 'Lighthouse$1.class' 'Lighthouse$2.class' 'Lighthouse$Face.class'
@@ -57,9 +84,6 @@ Copy-Item audio package-input -Recurse
 jpackage --type app-image --input package-input --main-jar Lighthouse.jar --main-class Lighthouse --name Lighthouse-Letters --dest dist
 ```
 
-Distribute the entire `dist\Lighthouse-Letters` folder, not only its executable.
-It includes a Java runtime and does not require Java to be installed.
-
 To build the single-file launcher from that folder on Windows:
 
 ```powershell
@@ -67,21 +91,36 @@ Compress-Archive -Path 'dist\Lighthouse-Letters' -DestinationPath game-package.z
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /target:winexe /out:Lighthouse-Letters-Standalone.exe /resource:game-package.zip,game.zip /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Windows.Forms.dll packaging\Launcher.cs
 ```
 
-## Audio
+## Project Structure
 
-Place optional PCM WAV or MP3 files in `audio/` using these names:
+- `Lighthouse.java` — Game logic, interface and rendering
+- `Lighthouse.jar` — Runnable game and image assets
+- `audio/` — Voice, music and sound effects
+- `packaging/Launcher.cs` — Standalone Windows launcher
+- `Test.java` — Game stage tests
+- `Play.bat` — Windows launch script
+- `docs/gameplay.png` — Introduction screen
+- `docs/architecture.svg` — System architecture diagram
 
-| Sound | Purpose |
-|---|---|
-| `intro` | Game introduction |
-| `music` | Background music |
-| `good` | Correct letter |
-| `bad` | Wrong letter |
-| `win` | Word completed |
-| `lose` | Ship lost |
-| `chime` | Correct-letter effect |
-| `miss` | Wrong-letter effect |
-| `victory` | Win effect |
-| `defeat` | Loss effect |
+## Language
 
-WAV is recommended. MP3 playback requires FFmpeg in `PATH`.
+The application interface and documentation are in English.
+
+## Additional Notes
+
+The game can be played offline after downloading. The win counter is maintained during the current application session.
+
+## Version
+
+Lighthouse Letters — Version 1.0.0
+
+## Introduction Screen
+
+![Lighthouse Letters introduction screen](docs/gameplay.png)
+
+## System Architecture
+
+The standalone launcher starts the packaged Java application, which combines
+game logic, Swing graphics, user input and audio resources.
+
+![Lighthouse Letters architecture](docs/architecture.svg)

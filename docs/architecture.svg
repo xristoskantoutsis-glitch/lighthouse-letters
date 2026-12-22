@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570" role="img" aria-labelledby="title description">
+  <title id="title">Lighthouse Letters architecture</title>
+  <desc id="description">The standalone Windows launcher starts the packaged Java game. The game combines input, gameplay, graphics and audio with image and sound resources.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#68d9d4"/>
+    </marker>
+    <style>
+      .box{fill:#15364a;stroke:#68d9d4;stroke-width:2}
+      .sub{fill:#102838;stroke:#567d8e;stroke-width:2}
+      .line{stroke:#68d9d4;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .title{fill:#ffda8b;font: bold 28px sans-serif}
+      .text{fill:#f4f7f9;font: bold 18px sans-serif}
+      .detail{fill:#d4e4ea;font: 15px sans-serif}
+    </style>
+  </defs>
+  <rect width="1000" height="570" rx="18" fill="#081825"/>
+  <text class="title" x="500" y="46" text-anchor="middle">Lighthouse Letters — Architecture</text>
+  <rect class="box" x="305" y="75" width="390" height="68" rx="12"/>
+  <text class="text" x="500" y="103" text-anchor="middle">Standalone Windows launcher</text>
+  <text class="detail" x="500" y="125" text-anchor="middle">C# / .NET Framework · extracts and starts the app</text>
+  <path class="line" d="M500 143V175"/>
+  <rect class="box" x="270" y="180" width="460" height="74" rx="12"/>
+  <text class="text" x="500" y="210" text-anchor="middle">Lighthouse Java application</text>
+  <text class="detail" x="500" y="234" text-anchor="middle">Bundled Java runtime · Swing event loop</text>
+  <path class="line" d="M360 254V295H155V320"/>
+  <path class="line" d="M455 254V320"/>
+  <path class="line" d="M545 254V320"/>
+  <path class="line" d="M640 254V295H845V320"/>
+  <rect class="sub" x="40" y="325" width="230" height="72" rx="10"/>
+  <text class="text" x="155" y="354" text-anchor="middle">Input</text>
+  <text class="detail" x="155" y="377" text-anchor="middle">Keyboard and mouse</text>
+  <rect class="sub" x="285" y="325" width="210" height="72" rx="10"/>
+  <text class="text" x="390" y="354" text-anchor="middle">Game logic</text>
+  <text class="detail" x="390" y="377" text-anchor="middle">Words, lives and score</text>
+  <rect class="sub" x="510" y="325" width="210" height="72" rx="10"/>
+  <text class="text" x="615" y="354" text-anchor="middle">Graphics</text>
+  <text class="detail" x="615" y="377" text-anchor="middle">Swing / Java 2D</text>
+  <rect class="sub" x="735" y="325" width="220" height="72" rx="10"/>
+  <text class="text" x="845" y="354" text-anchor="middle">Audio</text>
+  <text class="detail" x="845" y="377" text-anchor="middle">Java Sound API</text>
+  <path class="line" d="M615 397V440"/>
+  <path class="line" d="M845 397V440"/>
+  <rect class="sub" x="510" y="445" width="210" height="70" rx="10"/>
+  <text class="text" x="615" y="474" text-anchor="middle">Image assets</text>
+  <text class="detail" x="615" y="497" text-anchor="middle">Bundled in JAR</text>
+  <rect class="sub" x="735" y="445" width="220" height="70" rx="10"/>
+  <text class="text" x="845" y="474" text-anchor="middle">Sound resources</text>
+  <text class="detail" x="845" y="497" text-anchor="middle">WAV / optional MP3</text>
+</svg>
